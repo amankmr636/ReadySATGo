@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ready SAT Go &amp; Ready GRE Go — The Complete Math Playbooks by Prof. Aman Kumar</title>
+<meta name="description" content="Ready SAT Go and Ready GRE Go — the complete math playbooks. 510+ fully solved questions, 60+ lightning tricks, trap alerts, and full mock modules. A Pie product by Prof. Aman Kumar.">
+<style>
+:root{
+  --bg:#06070a; --bg2:#0b0d12; --card:rgba(20,23,29,.65); --card2:#181c21;
+  --ink:#f4f6f8; --mut:#a3adb8; --dim:#6b7683; --line:rgba(255,255,255,.09);
+  --green:#22d15f; --green-dim:#14a047; --blue:#0bd67a; --lime:#7dffa8; --sat:#ff3b63; --teal:#0b7a80;
+  --amz1:#ffcf5c; --amz2:#ffab2e;
+  --shadow:0 30px 80px rgba(0,0,0,.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--green)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em}
+
+/* 3D BACKGROUND CANVAS */
+#bg3d{position:fixed;inset:0;z-index:0;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:
+  radial-gradient(1000px 700px at 78% -5%,rgba(11,214,122,.16),transparent 60%),
+  radial-gradient(900px 600px at 12% 15%,rgba(34,209,95,.13),transparent 60%),
+  linear-gradient(180deg,transparent 60%,rgba(6,7,10,.85) 100%)}
+
+/* BUTTONS */
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;padding:15px 28px;border-radius:14px;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;cursor:pointer;border:none;transform-style:preserve-3d}
+.btn-amz{background:linear-gradient(180deg,var(--amz1),var(--amz2));color:#241a00;box-shadow:0 14px 34px rgba(255,171,46,.34)}
+.btn-amz:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 22px 50px rgba(255,171,46,.5)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--ink);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+
+/* INTRO STING */
+#intro{position:fixed;inset:0;z-index:999;background:#06070a;display:grid;place-items:center;transition:opacity .8s ease,visibility .8s ease}
+#intro.hide{opacity:0;visibility:hidden}
+#intro video{width:min(78vw,760px);height:auto;filter:drop-shadow(0 20px 60px rgba(34,209,95,.2))}
+#intro .skip{position:absolute;bottom:34px;right:34px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);padding:9px 17px;border-radius:22px;cursor:pointer;background:rgba(255,255,255,.03)}
+#intro .skip:hover{color:var(--ink);border-color:var(--green-dim)}
+
+/* NAV */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(6,7,10,.6);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800}
+.brand img{height:32px;width:auto;border-radius:7px}
+.nav-links{display:flex;gap:30px;font-size:14.5px;color:var(--mut);font-weight:500}
+.nav-links a{position:relative}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--green);transition:width .25s}
+.nav-links a:hover{color:var(--ink)}.nav-links a:hover:after{width:100%}
+.nav .btn{padding:10px 20px;font-size:13.5px}
+@media(max-width:880px){.nav-links{display:none}}
+
+/* HERO */
+.hero{position:relative;padding:80px 0 90px;min-height:92vh;display:flex;align-items:center;perspective:1400px}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center;width:100%}
+.hero-logo{height:70px;margin-bottom:24px;border-radius:12px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:900;margin:6px 0 20px;letter-spacing:-.03em}
+.hero h1 .g{color:var(--green);text-shadow:0 0 40px rgba(34,209,95,.5)}
+.hero h1 .b{color:var(--blue);text-shadow:0 0 40px rgba(47,125,255,.5)}
+.hero p.lead{font-size:19.5px;color:var(--mut);max-width:560px;margin-bottom:14px}
+.hero .credit{color:var(--dim);font-size:15px;margin-bottom:30px}
+.hero .credit b{color:var(--ink)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.trust{display:flex;gap:14px;flex-wrap:wrap}
+.trust .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;backdrop-filter:blur(10px)}
+.trust b{color:var(--ink);font-size:24px;display:block;font-weight:900;background:linear-gradient(120deg,var(--green),var(--blue));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.trust span{color:var(--dim);font-size:12.5px;letter-spacing:.03em}
+
+/* 3D COVER STAGE */
+.stage{position:relative;height:520px;transform-style:preserve-3d;display:flex;align-items:center;justify-content:center}
+.cover{position:absolute;width:290px;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.1);transform-style:preserve-3d;transition:transform .15s ease;will-change:transform}
+.cover img{width:100%;display:block;border-radius:14px}
+.cover .glow{position:absolute;inset:-2px;border-radius:16px;background:linear-gradient(120deg,var(--green),var(--blue));filter:blur(24px);opacity:.35;z-index:-1}
+.cover.gre{transform:translateX(-88px) translateZ(-40px) rotateY(18deg) rotateZ(-6deg)}
+.cover.sat{transform:translateX(88px) translateZ(40px) rotateY(-14deg) rotateZ(5deg)}
+@media(max-width:900px){.hero{padding-top:40px}.hero-grid{grid-template-columns:1fr;gap:20px}.stage{order:-1;height:430px}.cover{width:225px}}
+
+/* SECTION */
+section{padding:96px 0;position:relative;z-index:2}
+.sec-head{text-align:center;max-width:660px;margin:0 auto 58px}
+.sec-head h2{font-size:clamp(30px,4.2vw,46px);font-weight:900;margin:14px 0}
+.sec-head p{color:var(--mut);font-size:17.5px}
+
+/* FEATURES 3D TILT */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
+.feat{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;backdrop-filter:blur(12px);transform-style:preserve-3d;transition:transform .12s ease,border-color .3s,box-shadow .3s;will-change:transform}
+.feat:hover{border-color:rgba(34,209,95,.4);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.feat .ic{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;transform:translateZ(40px);background:linear-gradient(135deg,rgba(34,209,95,.26),rgba(125,255,168,.18));box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.feat h3{font-size:19px;margin-bottom:9px;transform:translateZ(26px)}
+.feat p{color:var(--mut);font-size:14.5px;transform:translateZ(14px)}
+@media(max-width:820px){.feat-grid{grid-template-columns:1fr}}
+
+/* BOOKS */
+.book{display:grid;grid-template-columns:330px 1fr;gap:50px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:44px;margin-bottom:36px;backdrop-filter:blur(12px);perspective:1000px}
+.book.rev{grid-template-columns:1fr 330px}
+.book.rev .book-cover{order:2}
+.book-cover{transform-style:preserve-3d;transition:transform .15s ease;will-change:transform}
+.book-cover img{width:100%;border-radius:14px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.1)}
+.book .tag{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;padding:6px 13px;border-radius:20px;margin-bottom:15px}
+.tag.gre{background:rgba(47,125,255,.16);color:#7cb0ff}
+.tag.sat{background:rgba(255,59,99,.16);color:#ff86a0}
+.book h3{font-size:32px;font-weight:900;margin-bottom:8px}
+.book .sub{color:var(--mut);font-size:16px;margin-bottom:20px}
+.book ul{list-style:none;margin:0 0 24px;display:grid;gap:11px}
+.book li{display:flex;gap:11px;color:var(--ink);font-size:15px}
+.book li:before{content:"▸";color:var(--green);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chip{font-size:12.5px;padding:6px 13px;border:1px solid var(--line);border-radius:20px;color:var(--mut);transition:.2s}
+.chip:hover{border-color:var(--green-dim);color:var(--ink);transform:translateY(-2px)}
+@media(max-width:820px){.book,.book.rev{grid-template-columns:1fr;gap:28px;padding:28px}.book.rev .book-cover{order:0}.book-cover img{max-width:250px;margin:0 auto;display:block}}
+
+/* METHOD */
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;align-items:center;max-width:940px;margin:0 auto}
+.flow .step{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 20px;font-size:14px;font-weight:600;transition:.25s}
+.flow .step:hover{transform:translateY(-4px) scale(1.05);border-color:var(--green-dim);color:var(--green)}
+.flow .arw{color:var(--green);font-size:18px}
+
+/* COURSE */
+.course-card{position:relative;background:linear-gradient(135deg,rgba(34,209,95,.14),rgba(11,214,122,.1));border:1px solid rgba(34,209,95,.3);border-radius:28px;padding:56px;text-align:center;overflow:hidden;backdrop-filter:blur(12px)}
+.course-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(34,209,95,.2),transparent 55%);pointer-events:none}
+.badge-soon{display:inline-flex;align-items:center;gap:8px;background:rgba(34,209,95,.16);color:var(--green);border:1px solid rgba(34,209,95,.4);padding:8px 17px;border-radius:30px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;position:relative}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,209,95,.55)}70%{box-shadow:0 0 0 13px rgba(34,209,95,0)}100%{box-shadow:0 0 0 0 rgba(34,209,95,0)}}
+.course-card h2{font-size:clamp(30px,4.4vw,46px);font-weight:900;margin-bottom:14px;position:relative}
+.course-card>p{color:var(--mut);font-size:18px;max-width:640px;margin:0 auto 26px;position:relative}
+.course-feats{display:flex;justify-content:center;gap:36px;flex-wrap:wrap;margin:30px 0 36px;position:relative}
+.course-feats div{color:var(--dim);font-size:14px}
+.course-feats b{display:block;color:var(--ink);font-size:16px;font-weight:700;margin-bottom:2px}
+.notify{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:470px;margin:0 auto;position:relative}
+.notify input{flex:1;min-width:220px;background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:13px;padding:15px 17px;color:var(--ink);font-size:15px;outline:none}
+.notify input:focus{border-color:var(--green-dim)}
+
+/* AUTHOR */
+.author{display:grid;grid-template-columns:1fr;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:48px;text-align:center;max-width:780px;margin:0 auto;backdrop-filter:blur(12px)}
+.author .av{width:88px;height:88px;border-radius:50%;margin:0 auto;background:linear-gradient(135deg,var(--green),var(--blue));display:grid;place-items:center;font-size:32px;font-weight:900;color:#04120a;box-shadow:0 14px 34px rgba(34,209,95,.3)}
+.author h3{font-size:27px;font-weight:900}
+.author .role{color:var(--green);font-weight:600;font-size:14.5px;letter-spacing:.04em;margin-bottom:12px}
+.author p{color:var(--mut);font-size:16px}
+
+/* FINAL */
+.final{text-align:center}
+.final h2{font-size:clamp(32px,5vw,52px);font-weight:900;margin-bottom:16px}
+.final p{color:var(--mut);font-size:18px;max-width:540px;margin:0 auto 30px}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:42px 0;color:var(--dim);font-size:13.5px;position:relative;z-index:2}
+.foot-in{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand img{height:26px;border-radius:5px}
+.pie-badge{display:inline-flex;align-items:center;gap:8px;background:#eef1f1;padding:6px 12px;border-radius:8px}
+.pie-badge img{height:20px}
+.pie-badge span{color:#0b7a80;font-size:12px;font-weight:600}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* SCROLL PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--green),var(--blue));z-index:100;box-shadow:0 0 12px rgba(34,209,95,.6)}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+<canvas id="bg3d"></canvas>
+<div class="veil"></div>
+
+<!-- INTRO STING -->
+<div id="intro">
+  <video id="stingVid" src="assets/logo-sting.mp4" poster="assets/sting-poster.jpg" muted playsinline autoplay></video>
+  <div class="skip" id="skipIntro">Skip intro →</div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand"><img src="assets/logo.jpg" alt="Ready SAT Go"><span>Ready Go</span></div>
+    <nav class="nav-links">
+      <a href="#features">Why It Works</a>
+      <a href="#books">The Books</a>
+      <a href="#method">The Method</a>
+      <a href="#course">Course</a>
+      <a href="#author">Author</a>
+    </nav>
+    <a class="btn btn-amz" href="#buy">Buy on Amazon</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <img class="hero-logo" src="assets/logo.jpg" alt="Ready SAT Go — a Pie product">
+      <p class="eyebrow">The Complete Math Playbooks · 2026</p>
+      <h1>Ready <span class="g">SAT</span> Go</h1>
+      <p class="lead">Two decision-speed math playbooks for the <b>Digital SAT</b> and <b>GRE Quant</b> — clean fundamentals, ruthless shortcuts, and a tested method for every trap the exam throws at you.</p>
+      <p class="credit">By <b>Prof. Aman Kumar</b> — M.Tech CSE, IIT Tirupati · MCA, NIT Bhopal · M.Sc Data Science</p>
+      <div class="cta-row">
+        <a class="btn btn-amz" href="#buy">★ Buy on Amazon</a>
+        <a class="btn btn-ghost" href="#books">Explore the books</a>
+      </div>
+      <div class="trust">
+        <div class="stat"><b>510+</b><span>Solved questions</span></div>
+        <div class="stat"><b>60+</b><span>Lightning tricks</span></div>
+        <div class="stat"><b>2</b><span>Full mock modules</span></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="cover gre" data-depth="-40"><div class="glow"></div><img src="assets/gre-cover.jpg" alt="Ready GRE Go cover"></div>
+      <div class="cover sat" data-depth="40"><div class="glow"></div><img src="assets/sat-cover.jpg" alt="Ready SAT Go cover"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Why these books work</p>
+      <h2>Built for speed under pressure</h2>
+      <p>The math isn't the problem — the clock is. Every chapter is engineered to turn 2-minute solutions into 20-second wins.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat tilt reveal"><div class="ic">⚡</div><h3>Lightning Tricks</h3><p>60+ shortcuts that collapse long computations into instinct — so you spend your minutes where they matter.</p></div>
+      <div class="feat tilt reveal"><div class="ic">🎯</div><h3>Trap Alerts</h3><p>Named, worked breakdowns of the exact mistakes the test-makers design each question around.</p></div>
+      <div class="feat tilt reveal"><div class="ic">📊</div><h3>Graded Practice</h3><p>510+ fully solved questions from Level 1 (comfortable) to Level 3 (top-score territory).</p></div>
+      <div class="feat tilt reveal"><div class="ic">🧮</div><h3>Formula Vaults</h3><p>~60 formulas that actually matter — no memorizing 200. Each chapter distilled into a Formula Vault.</p></div>
+      <div class="feat tilt reveal"><div class="ic">🏁</div><h3>Full Mock Modules</h3><p>Two complete adaptive-style mock sections in the real exam format, fully solved and explained.</p></div>
+      <div class="feat tilt reveal"><div class="ic">🔁</div><h3>Rapid Revision</h3><p>A printable cheat sheet + final-week Rapid Revision sprint and a 280-question fresh practice bank.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The Collection</p>
+      <h2>Two exams. One method.</h2>
+      <p>Pick your test — the playbook does the rest.</p>
+    </div>
+
+    <div class="book reveal">
+      <div class="book-cover tilt"><img src="assets/sat-cover.jpg" alt="Ready SAT Go cover"></div>
+      <div>
+        <span class="tag sat">Digital SAT · Math</span>
+        <h3>Ready SAT Go</h3>
+        <p class="sub">The Complete Digital SAT Math Playbook</p>
+        <ul>
+          <li>510+ fully solved questions, graded Easy → Moderate → Hard</li>
+          <li>280-question practice bank + final-week Rapid Revision sprint</li>
+          <li>60+ lightning tricks, trap alerts &amp; smart Desmos moves</li>
+          <li>Two full adaptive-style mock modules, completely solved</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Algebra</span><span class="chip">Functions</span><span class="chip">Geometry</span><span class="chip">Trigonometry</span><span class="chip">Statistics</span><span class="chip">Data Interpretation</span><span class="chip">Desmos</span><span class="chip">Grid-Ins</span>
+        </div>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B0H9HZ8CMX" target="_blank" rel="noopener">★ Get Ready SAT Go</a>
+      </div>
+    </div>
+
+    <div class="book rev reveal">
+      <div class="book-cover tilt"><img src="assets/gre-cover.jpg" alt="Ready GRE Go cover"></div>
+      <div>
+        <span class="tag gre">GRE General · Quant</span>
+        <h3>Ready GRE Go</h3>
+        <p class="sub">The Complete GRE Quantitative Reasoning Playbook</p>
+        <ul>
+          <li>510+ fully solved questions, graded Easy → Moderate → Hard</li>
+          <li>280-question practice bank + final-week Rapid Revision sprint</li>
+          <li>60+ lightning tricks, trap alerts &amp; memory hooks</li>
+          <li>Two full mock sections in the shorter-GRE format, fully solved</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">Arithmetic</span><span class="chip">Algebra</span><span class="chip">Geometry</span><span class="chip">Word Problems</span><span class="chip">Quant Comparison</span><span class="chip">Data Interpretation</span><span class="chip">Numeric Entry</span>
+        </div>
+        <a class="btn btn-amz" href="https://www.amazon.com/dp/B0H9HY7DFD" target="_blank" rel="noopener">★ Get Ready GRE Go</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHOD -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">The Ready Go Method</p>
+      <h2>One chapter, one climb</h2>
+      <p>Every chapter follows the same battle-tested arc — read, absorb, then work each level in order.</p>
+    </div>
+    <div class="flow reveal">
+      <span class="step">Theory + Intuition</span><span class="arw">→</span>
+      <span class="step">Formula Vault</span><span class="arw">→</span>
+      <span class="step">Lightning Tricks</span><span class="arw">→</span>
+      <span class="step">Trap Alerts</span><span class="arw">→</span>
+      <span class="step">Worked Examples</span><span class="arw">→</span>
+      <span class="step">Graded Practice L1–L3</span><span class="arw">→</span>
+      <span class="step">60-Second Capsule</span>
+    </div>
+  </div>
+</section>
+
+<!-- COURSE -->
+<section id="course">
+  <div class="wrap">
+    <div class="course-card reveal">
+      <span class="badge-soon"><span class="dot"></span> Launching Soon</span>
+      <h2>The Ready Go Course</h2>
+      <p>The full method, now on video. Chapter-by-chapter lessons, live trick walkthroughs, timed drills, and mock-test breakdowns — the complete playbook, taught step by step.</p>
+      <div class="course-feats">
+        <div><b>Video Lessons</b>Every chapter, every trick</div>
+        <div><b>Timed Drills</b>Practice under real pressure</div>
+        <div><b>Mock Reviews</b>Full solved walkthroughs</div>
+      </div>
+      <form class="notify" onsubmit="event.preventDefault();this.querySelector('button').textContent='✓ You’re on the list';this.querySelector('input').value='';">
+        <input type="email" placeholder="Your email — get early access" required>
+        <button class="btn btn-amz" type="submit">Notify me</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="wrap">
+    <div class="author reveal">
+      <div class="av">AK</div>
+      <div>
+        <h3>Prof. Aman Kumar</h3>
+        <p class="role">M.Tech CSE, IIT Tirupati · MCA, NIT Bhopal · M.Sc Data Science</p>
+        <p>Aman built these playbooks around a single conviction: the test rewards clean fundamentals and speed, not memorized formula lists. Every trick, trap, and capsule in the Ready Go series comes from years of teaching students to think faster under exam pressure — and score higher because of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL / BUY -->
+<section id="buy" class="final">
+  <div class="wrap reveal">
+    <p class="eyebrow">Ready. Set. Score.</p>
+    <h2>Start your climb today</h2>
+    <p>Grab the complete Digital SAT and GRE Quant playbooks — everything in one place, fully solved. Available in paperback &amp; Kindle.</p>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn btn-amz" href="https://www.amazon.com/dp/B0H9HZ8CMX" target="_blank" rel="noopener">★ Ready SAT Go on Amazon</a>
+      <a class="btn btn-amz" href="https://www.amazon.com/dp/B0H9HY7DFD" target="_blank" rel="noopener">★ Ready GRE Go on Amazon</a>
+    </div>
+    <p style="font-size:13px;color:var(--dim);margin-top:18px">First Edition · 2026 · Paperback &amp; Kindle</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand"><img src="assets/logo.jpg" alt="Ready Go"><span>Ready SAT Go &amp; Ready GRE Go</span></div>
+    <div class="pie-badge"><span>a</span><img src="assets/pie-logo.jpg" alt="Pie"><span>product</span></div>
+    <div>© 2026 Aman Kumar. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- INTRO STING ---------- */
+(function(){
+  const intro=document.getElementById('intro'),vid=document.getElementById('stingVid'),skip=document.getElementById('skipIntro');
+  let done=false;
+  function end(){if(done)return;done=true;intro.classList.add('hide');setTimeout(()=>intro.remove(),900);}
+  if(vid){vid.addEventListener('ended',end);vid.play().catch(()=>setTimeout(end,1200));setTimeout(end,9000);}else end();
+  skip.addEventListener('click',end);
+})();
+
+/* ---------- SCROLL REVEAL + PROGRESS ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight);prog.style.width=(p*100)+'%';},{passive:true});
+
+/* ---------- 3D TILT (covers + cards) ---------- */
+function tilt(el,max,scale){
+  const r=()=>el.getBoundingClientRect();
+  function move(e){const b=r();const x=(e.clientX-b.left)/b.width-.5;const y=(e.clientY-b.top)/b.height-.5;
+    el.style.transform=`perspective(900px) rotateY(${x*max}deg) rotateX(${-y*max}deg) scale(${scale})`;}
+  function leave(){el.style.transform='';}
+  el.addEventListener('mousemove',move);el.addEventListener('mouseleave',leave);
+}
+document.querySelectorAll('.feat.tilt').forEach(el=>tilt(el,10,1.03));
+document.querySelectorAll('.book-cover.tilt').forEach(el=>tilt(el,12,1.04));
+
+/* ---------- HERO STAGE PARALLAX ---------- */
+(function(){
+  const stage=document.getElementById('stage');if(!stage)return;
+  const covers=[...stage.querySelectorAll('.cover')];
+  const base={};covers.forEach(c=>base[c.className]=getComputedStyle(c).transform);
+  addEventListener('mousemove',e=>{
+    const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+    covers.forEach(c=>{const d=+c.dataset.depth;
+      c.style.transform=`${base[c.className]==='none'?'':base[c.className]} translate(${x*d*0.9}px,${y*d*0.5}px) rotateY(${x*10}deg) rotateX(${-y*8}deg)`;});
+  });
+})();
+
+/* ---------- THREE.JS BACKGROUND ---------- */
+(function(){
+  if(!window.THREE)return;
+  const canvas=document.getElementById('bg3d');
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(innerWidth,innerHeight);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);
+  camera.position.z=18;
+
+  // Particle field
+  const N=900,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+  const cGreen=new THREE.Color(0x22d15f),cBlue=new THREE.Color(0x0bd67a),cWhite=new THREE.Color(0xd6ffe6);
+  for(let i=0;i<N;i++){
+    pos[i*3]=(Math.random()-.5)*60;pos[i*3+1]=(Math.random()-.5)*40;pos[i*3+2]=(Math.random()-.5)*40;
+    const c=[cGreen,cBlue,cWhite][Math.floor(Math.random()*3)];
+    col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+  }
+  const pg=new THREE.BufferGeometry();
+  pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const pm=new THREE.PointsMaterial({size:.16,vertexColors:true,transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending});
+  const points=new THREE.Points(pg,pm);scene.add(points);
+
+  // Floating wireframe shapes
+  const shapes=[];
+  function addShape(geo,color,x,y,z,s){
+    const m=new THREE.MeshBasicMaterial({color,wireframe:true,transparent:true,opacity:.28});
+    const mesh=new THREE.Mesh(geo,m);mesh.position.set(x,y,z);mesh.scale.setScalar(s);
+    mesh.userData={rx:(Math.random()-.5)*.004,ry:(Math.random()-.5)*.004};scene.add(mesh);shapes.push(mesh);
+  }
+  addShape(new THREE.IcosahedronGeometry(3,0),0x22d15f,-12,4,-6,1);
+  addShape(new THREE.TorusGeometry(2.4,.7,10,24),0x0bd67a,13,-3,-4,1);
+  addShape(new THREE.OctahedronGeometry(2.4,0),0xffffff,9,7,-10,1);
+  addShape(new THREE.DodecahedronGeometry(2.2,0),0x22d15f,-11,-7,-8,1);
+  addShape(new THREE.TorusKnotGeometry(1.6,.45,64,8),0x7dffa8,0,0,-14,1);
+
+  let mx=0,my=0,sc=0;
+  addEventListener('mousemove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5);});
+  addEventListener('scroll',()=>{sc=scrollY;},{passive:true});
+  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+
+  const clock=new THREE.Clock();
+  (function loop(){
+    requestAnimationFrame(loop);
+    const t=clock.getElapsedTime();
+    points.rotation.y=t*.03;points.rotation.x=t*.012;
+    shapes.forEach(s=>{s.rotation.x+=s.userData.rx*2;s.rotation.y+=s.userData.ry*2;s.position.y+=Math.sin(t+s.position.x)*.002;});
+    // camera eased toward mouse + gentle scroll drift
+    camera.position.x+=(mx*6-camera.position.x)*.05;
+    camera.position.y+=(-my*4 - sc*0.002 - camera.position.y)*.05;
+    camera.lookAt(0,0,0);
+    renderer.render(scene,camera);
+  })();
+})();
+</script>
+</body>
+</html>
